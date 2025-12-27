@@ -39,9 +39,19 @@ const searchCar = asyncHandler(async (req, res) => {
 
 const createCar = asyncHandler(async (req, res) => {
     const { placa, marca, modelo, ano, cambio, cor, preco } = req.body;
+    const vendedorEmail = req.user.email; // Authenticated seller email
     
     const car = await prisma.car.create({
-        data: { placa, marca, modelo, ano, cambio, cor, preco }
+        data: {
+            placa,
+            marca,
+            modelo,
+            ano,
+            cambio,
+            cor,
+            preco,
+            vendedorEmail
+        }
     });
 
     res.status(201).json(car);
@@ -69,4 +79,10 @@ const deleteCar = asyncHandler(async (req, res) => {
     res.status(204).send();
 });
 
-export { seeCars, searchCar, createCar, updateCar, deleteCar };
+const apiHealth = asyncHandler(async (req, res) => {
+    res.status(200).json({
+        message: 'API is running'
+    });
+})
+
+export { seeCars, searchCar, createCar, updateCar, deleteCar, apiHealth };

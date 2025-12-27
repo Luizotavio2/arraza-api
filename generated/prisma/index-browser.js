@@ -128,7 +128,17 @@ exports.Prisma.CarScalarFieldEnum = {
   cambio: 'cambio',
   cor: 'cor',
   preco: 'preco',
-  postadoEm: 'postadoEm'
+  postadoEm: 'postadoEm',
+  vendedorEmail: 'vendedorEmail'
+};
+
+exports.Prisma.UserScalarFieldEnum = {
+  email: 'email',
+  name: 'name',
+  password: 'password',
+  role: 'role',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -145,10 +155,15 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-
+exports.Role = exports.$Enums.Role = {
+  VENDEDOR: 'VENDEDOR',
+  ADMIN: 'ADMIN',
+  CLIENTE: 'CLIENTE'
+};
 
 exports.Prisma.ModelName = {
-  Car: 'Car'
+  Car: 'Car',
+  User: 'User'
 };
 
 /**
